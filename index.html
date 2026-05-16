@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>時間みっけ・手間みっけ | 小規模事業者のためのAI・DXアシスタント</title>
+    
+    <!-- Favicon & OGP Settings (Placeholder) -->
+    <meta property="og:title" content="時間みっけ・手間みっけ | 小規模事業者のためのAI・DXアシスタント">
+    <meta property="og:description" content="日々の雑務をAIに任せて、本来やるべき本業や新しいアイデアを練る時間を取り戻しませんか？">
+    <meta property="og:type" content="website">
+    <meta name="twitter:card" content="summary_large_image">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Noto Sans JP"', 'sans-serif'],
+                    },
+                    colors: {
+                        primary: '#2563EB', // Blue 600 (信頼感)
+                        secondary: '#F59E0B', // Amber 500 (活気・アイデア)
+                        danger: '#EF4444', // Red 500 (損失・警告)
+                        dark: '#1E293B', // Slate 800
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        html { scroll-behavior: smooth; }
+        .gradient-text {
+            background: linear-gradient(to right, #2563eb, #8b5cf6, #f59e0b);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        /* ふわっと浮き上がるアニメーション */
+        .fade-in-up {
+            animation: fadeInUp 0.8s ease-out forwards;
+            opacity: 0;
+            transform: translateY(20px);
+        }
+        @keyframes fadeInUp {
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .delay-100 { animation-delay: 100ms; }
+        .delay-200 { animation-delay: 200ms; }
+        .delay-300 { animation-delay: 300ms; }
+        
+        /* 隠しスクロールバー */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="font-sans text-gray-800 bg-slate-50 antialiased selection:bg-primary selection:text-white">
+
+    <!-- Header -->
+    <header class="fixed w-full top-0 z-50 bg-white/90 backdrop-blur-md shadow-sm border-b border-slate-200">
+        <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between">
+            <div class="flex items-center gap-2">
+                <i class="fa-solid fa-hourglass-half text-primary text-2xl"></i>
+                <span class="font-bold text-xl tracking-tight text-slate-800">時間みっけ<span class="text-slate-300">・</span>手間みっけ</span>
+            </div>
+            <a href="#register" class="bg-primary hover:bg-blue-700 text-white px-5 py-2 rounded-full font-bold text-sm transition-all shadow-md transform hover:scale-105">
+                無料のDX診断を受ける
+            </a>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="pt-28 pb-16 md:pt-36 md:pb-24 px-4 overflow-hidden">
+        <div class="max-w-6xl mx-auto grid md:grid-cols-2 gap-12 items-center">
+            <div class="fade-in-up">
+                <div class="inline-block bg-blue-100 text-primary font-bold px-3 py-1 rounded-full text-sm mb-4 border border-blue-200">
+                    <i class="fa-solid fa-briefcase mr-1"></i> 小規模事業者・店舗オーナー専用
+                </div>
+                <h1 class="text-4xl md:text-5xl lg:text-6xl font-black leading-tight mb-6 text-slate-800">
+                    知らないうちに年間<br><span class="text-danger text-5xl md:text-6xl lg:text-7xl">数百時間</span><br>「命の限度額」を<br class="hidden md:block">すり減らしていませんか？
+                </h1>
+                <p class="text-lg text-slate-600 mb-8 font-medium leading-relaxed">
+                    日々のメール対応、見積作成、手書きの帳簿…<br>
+                    あなたが本来やるべき「本業」と「新しいアイデア」を練る時間を<br class="hidden lg:block">
+                    AIが取り戻す、経営者のためのDX伴走アシスタント。
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4">
+                    <a href="#register" class="bg-[#06C755] hover:bg-[#05b34c] text-white text-center px-8 py-4 rounded-full font-bold text-lg transition-all shadow-lg shadow-green-200 transform hover:-translate-y-1 flex items-center justify-center gap-2">
+                        <i class="fa-brands fa-line text-2xl"></i> LINEで無料お試し登録
+                    </a>
+                </div>
+                <p class="text-sm text-slate-500 mt-4"><i class="fa-solid fa-gift text-secondary"></i> 今なら「明日から使えるAI業務効率化プロンプト集」プレゼント！</p>
+            </div>
+
+            <!-- Hero Image / Phone Mockup -->
+            <div class="relative flex justify-center fade-in-up delay-200">
+                <div class="absolute inset-0 bg-gradient-to-tr from-primary/20 to-secondary/20 rounded-full blur-3xl transform scale-110"></div>
+                <!-- Phone Mockup -->
+                <div class="relative w-72 h-[600px] bg-dark rounded-[3rem] border-[14px] border-slate-900 shadow-2xl overflow-hidden flex flex-col">
+                    <!-- Notch -->
+                    <div class="absolute top-0 inset-x-0 h-6 bg-slate-900 rounded-b-3xl w-40 mx-auto z-20"></div>
+                    <!-- App UI Mockup -->
+                    <div class="bg-slate-100 flex-1 relative overflow-y-auto overflow-x-hidden pt-10 pb-6 px-4 no-scrollbar">
+                        <div class="flex justify-between items-center mb-4">
+                            <h2 class="font-bold text-slate-800">マイデスク</h2>
+                            <div class="bg-blue-100 text-primary text-xs font-bold px-2 py-1 rounded-full">今週の削減: 12h</div>
+                        </div>
+                        
+                        <!-- Alert Card (Defense) -->
+                        <div class="bg-red-50 border-l-4 border-danger p-3 rounded-xl shadow-sm mb-4 animate-pulse">
+                            <div class="flex items-start gap-2">
+                                <i class="fa-solid fa-triangle-exclamation text-danger mt-1"></i>
+                                <div>
+                                    <p class="text-xs font-bold text-danger">手間みっけアラート</p>
+                                    <p class="text-sm text-slate-700 font-medium leading-tight mt-1">昨日、請求書作成に2時間かかっています。この作業、AIとツール連携で<span class="font-bold text-danger">「3秒」</span>で終わりますよ。</p>
+                                    <button class="mt-2 text-xs bg-white text-danger border border-red-200 px-2 py-1 rounded shadow-sm hover:bg-red-50 transition">自動化の提案を見る</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Benefit Card (Attack) -->
+                        <div class="bg-white p-4 rounded-xl shadow-sm mb-4 border border-slate-200">
+                            <p class="text-xs text-slate-500 font-bold mb-1"><i class="fa-solid fa-wand-magic-sparkles text-primary"></i> 時間みっけ提案</p>
+                            <p class="text-sm font-bold text-slate-800 mb-2">顧客からの「よくある質問」対応</p>
+                            <div class="text-xs text-slate-600 bg-blue-50 p-2 rounded border border-blue-100">
+                                無料のLINEチャットボットを導入しませんか？<br>
+                                設定に必要なテキストは私が今すぐ作成できます。
+                            </div>
+                            <button class="mt-2 w-full bg-primary hover:bg-blue-700 text-white text-xs py-2 rounded-lg font-bold transition">ボット用原稿を作成する</button>
+                        </div>
+
+                        <!-- Partner Card (Optimization) -->
+                        <div class="bg-gradient-to-r from-amber-500 to-orange-500 p-4 rounded-xl shadow-sm text-white">
+                            <div class="flex items-center gap-2 mb-2">
+                                <img src="https://ui-avatars.com/api/?name=AI&background=ffffff&color=F59E0B&rounded=true" alt="AI" class="w-6 h-6 rounded-full">
+                                <p class="text-xs font-bold">戦略会議（AIパートナー）</p>
+                            </div>
+                            <p class="text-sm font-medium">業務が効率化されて週に5時間浮きましたね！<br>この時間を使って、冬のキャンペーン企画を壁打ちしませんか？</p>
+                            <button class="mt-3 w-full bg-white/20 hover:bg-white/30 text-white text-xs py-2 rounded-lg font-bold transition">アイデア出しを始める</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Problem Section -->
+    <section class="py-20 bg-dark text-white px-4">
+        <div class="max-w-5xl mx-auto text-center">
+            <h2 class="text-3xl md:text-4xl font-bold mb-4">経営者の仕事は「作業」ではありません</h2>
+            <p class="text-xl text-slate-400 mb-12">雑務に追われる日々から抜け出し、事業の未来を描く時間を取り戻しましょう。</p>
+
+            <div class="grid md:grid-cols-3 gap-6 text-left">
+                <!-- Problem 1 -->
+                <div class="bg-slate-800 p-8 rounded-2xl border border-slate-700 hover:border-primary transition-colors duration-300">
+                    <div class="w-12 h-12 bg-slate-700 rounded-full flex items-center justify-center text-2xl mb-4">
+                        📨
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 text-blue-400">終わらないメール・連絡</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">
+                        「お客様からの問い合わせや、取引先との日程調整だけで毎日数時間が消えていく。気付けば夜中…」
+                    </p>
+                </div>
+                <!-- Problem 2 -->
+                <div class="bg-slate-800 p-8 rounded-2xl border border-slate-700 hover:border-primary transition-colors duration-300">
+                    <div class="w-12 h-12 bg-slate-700 rounded-full flex items-center justify-center text-2xl mb-4">
+                        📑
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 text-blue-400">手動のコピペ・書類作成</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">
+                        「見積書、請求書、帳簿づけ。エクセルから別のシステムへ、同じ内容を何度も手入力している。」
+                    </p>
+                </div>
+                <!-- Problem 3 -->
+                <div class="bg-slate-800 p-8 rounded-2xl border border-slate-700 hover:border-primary transition-colors duration-300">
+                    <div class="w-12 h-12 bg-slate-700 rounded-full flex items-center justify-center text-2xl mb-4">
+                        🤯
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 text-blue-400">考える時間がゼロ</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">
+                        「新商品の企画や売上アップの施策を考えたいのに、目の前の作業に追われて脳のリソースが残っていない。」
+                    </p>
+                </div>
+            </div>
+            
+            <p class="text-2xl font-bold mt-12 text-secondary">
+                その「もったいない時間」、AIがすべて解決します。
+            </p>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="py-20 bg-white px-4">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">アプリの3つの特徴</h2>
+                <p class="text-slate-600">最新のITツールとAIを熟知した専属秘書が、あなたのスマホに常駐します。</p>
+            </div>
+
+            <div class="space-y-16">
+                <!-- Feature 1 -->
+                <div class="grid md:grid-cols-2 gap-8 items-center">
+                    <div class="order-2 md:order-1 bg-red-50 p-8 rounded-3xl relative overflow-hidden">
+                        <div class="absolute top-0 right-0 -mt-4 -mr-4 text-9xl text-red-100 opacity-50"><i class="fa-solid fa-shield-halved"></i></div>
+                        <div class="relative bg-white p-6 rounded-xl shadow-md border border-red-100">
+                            <div class="flex items-center gap-3 mb-3">
+                                <div class="bg-red-100 text-danger w-10 h-10 rounded-full flex items-center justify-center">
+                                    <i class="fa-solid fa-magnifying-glass text-lg"></i>
+                                </div>
+                                <h4 class="font-bold text-slate-800 text-lg">手間みっけアラート</h4>
+                            </div>
+                            <p class="text-sm text-slate-600 leading-relaxed">
+                                「社長、今月はSNSの投稿作成に8時間使っています。画像生成から文章作成まで、AIを使えば1/10の時間で終わらせられますよ。」
+                            </p>
+                        </div>
+                    </div>
+                    <div class="order-1 md:order-2">
+                        <span class="text-danger font-bold tracking-wider text-sm"><i class="fa-solid fa-shield-halved"></i> FEATURE 01</span>
+                        <h3 class="text-3xl font-bold mt-2 mb-4">手間みっけ（防御）</h3>
+                        <p class="text-slate-600 leading-relaxed mb-4">
+                            日々の業務フローを診断し、まだ手入力している業務や、二度手間になっている無駄なフローを洗い出します。「この作業、AIなら3秒で終わります」と優しくアラートを出し、見えない時間の損失を防ぎます。
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Feature 2 -->
+                <div class="grid md:grid-cols-2 gap-8 items-center">
+                    <div>
+                        <span class="text-primary font-bold tracking-wider text-sm"><i class="fa-solid fa-bolt"></i> FEATURE 02</span>
+                        <h3 class="text-3xl font-bold mt-2 mb-4">時間みっけ（攻撃）</h3>
+                        <p class="text-slate-600 leading-relaxed mb-4">
+                            「どのツールを使えばいいかわからない」という悩みを解消。あなたの業種や規模に合わせて、無料または低コストで導入できる最適なITツールを選定し、具体的な自動化の手順までステップバイステップで提案します。
+                        </p>
+                    </div>
+                    <div class="bg-blue-50 p-8 rounded-3xl relative overflow-hidden">
+                        <div class="absolute top-0 right-0 -mt-4 -mr-4 text-9xl text-blue-100 opacity-50"><i class="fa-solid fa-gears"></i></div>
+                        <div class="relative bg-white p-6 rounded-xl shadow-md border border-blue-100">
+                            <div class="flex items-center gap-3 mb-3">
+                                <div class="bg-blue-100 text-primary w-10 h-10 rounded-full flex items-center justify-center">
+                                    <i class="fa-solid fa-arrow-trend-up text-lg"></i>
+                                </div>
+                                <h4 class="font-bold text-slate-800 text-lg">自動化ルートの提案</h4>
+                            </div>
+                            <p class="text-sm text-slate-600 leading-relaxed">
+                                「お問い合わせフォームとGoogleスプレッドシートを連携させましょう。お客様が入力すると、自動でリスト化され、あなたにLINE通知が届く設定を今すぐ行います。」
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Feature 3 -->
+                <div class="grid md:grid-cols-2 gap-8 items-center">
+                    <div class="order-2 md:order-1 bg-amber-50 p-8 rounded-3xl relative overflow-hidden">
+                         <div class="absolute top-0 right-0 -mt-4 -mr-4 text-9xl text-amber-100 opacity-50"><i class="fa-solid fa-comments"></i></div>
+                         <div class="relative bg-white p-6 rounded-xl shadow-md border border-amber-100">
+                            <div class="flex items-center gap-3 mb-3">
+                                <div class="bg-amber-100 text-secondary w-10 h-10 rounded-full flex items-center justify-center">
+                                    <i class="fa-regular fa-lightbulb text-lg"></i>
+                                </div>
+                                <h4 class="font-bold text-slate-800 text-lg">壁打ちパートナー</h4>
+                            </div>
+                            <p class="text-sm text-slate-600 leading-relaxed">
+                                「空いた時間で、来月のキャンペーンを考えましょう。ターゲットは『近所の30代主婦』ですね？3つキャッチコピーの案を出してみました。どれがイメージに近いですか？」
+                            </p>
+                        </div>
+                    </div>
+                    <div class="order-1 md:order-2">
+                        <span class="text-secondary font-bold tracking-wider text-sm"><i class="fa-solid fa-handshake"></i> FEATURE 03</span>
+                        <h3 class="text-3xl font-bold mt-2 mb-4">パートナー最適化（伴走）</h3>
+                        <p class="text-slate-600 leading-relaxed mb-4">
+                            業務を効率化して終わりではありません。浮いた時間を活用して売上を上げるためのアイデア出しをAIがサポートします。孤独になりがちな経営者の「考えるを、ひとりにしない」強力なブレストパートナーとなります。
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive Simulator Hook -->
+    <section class="py-20 bg-slate-100 px-4">
+        <div class="max-w-4xl mx-auto">
+            <div class="bg-white rounded-3xl shadow-xl overflow-hidden border border-slate-200">
+                <div class="bg-gradient-to-r from-slate-800 to-slate-900 p-8 text-center text-white relative overflow-hidden">
+                    <div class="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] opacity-10"></div>
+                    <h2 class="text-2xl md:text-3xl font-bold mb-2 relative z-10"><i class="fa-solid fa-calculator text-primary mr-2"></i> 隠れコスト診断シミュレーター</h2>
+                    <p class="opacity-90 relative z-10">無意識に奪われている「時間」を「金額（人件費）」に換算してみましょう。</p>
+                </div>
+                
+                <div class="p-8 md:p-12">
+                    <div class="space-y-8 max-w-xl mx-auto" id="simulator-form">
+                        <!-- Input 1 -->
+                        <div>
+                            <div class="flex justify-between items-end mb-2">
+                                <label class="block font-bold text-slate-700">1日の<span class="text-primary">メール・チャット返信</span>時間</label>
+                                <span id="mail-display" class="font-bold text-xl text-primary bg-blue-50 px-3 py-1 rounded-lg">1 時間</span>
+                            </div>
+                            <input type="range" id="sim-mail" min="0.5" max="5" step="0.5" value="1" class="w-full h-3 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-primary" oninput="updateDisplay('sim-mail', 'mail-display', ' 時間')">
+                            <div class="flex justify-between text-xs text-slate-400 mt-1 px-1">
+                                <span>30分</span><span>5時間</span>
+                            </div>
+                        </div>
+                        
+                        <!-- Input 2 -->
+                        <div>
+                            <div class="flex justify-between items-end mb-2">
+                                <label class="block font-bold text-slate-700">1日の<span class="text-primary">資料・見積・請求書作成</span>時間</label>
+                                <span id="doc-display" class="font-bold text-xl text-primary bg-blue-50 px-3 py-1 rounded-lg">1.5 時間</span>
+                            </div>
+                            <input type="range" id="sim-doc" min="0.5" max="5" step="0.5" value="1.5" class="w-full h-3 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-primary" oninput="updateDisplay('sim-doc', 'doc-display', ' 時間')">
+                            <div class="flex justify-between text-xs text-slate-400 mt-1 px-1">
+                                <span>30分</span><span>5時間</span>
+                            </div>
+                        </div>
+
+                        <!-- Input 3 -->
+                        <div>
+                            <div class="flex justify-between items-end mb-2">
+                                <label class="block font-bold text-slate-700">あなた（または担当者）の<span class="text-secondary">時給換算</span></label>
+                                <span id="wage-display" class="font-bold text-xl text-secondary bg-orange-50 px-3 py-1 rounded-lg">2,000 円</span>
+                            </div>
+                            <input type="range" id="sim-wage" min="1000" max="10000" step="500" value="2000" class="w-full h-3 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-secondary" oninput="updateDisplay('sim-wage', 'wage-display', ' 円', true)">
+                            <div class="flex justify-between text-xs text-slate-400 mt-1 px-1">
+                                <span>1,000円</span><span>10,000円</span>
+                            </div>
+                            <p class="text-xs text-slate-500 mt-2">※経営者の場合、本来稼げるはずの利益（機会損失）として高めに設定してみてください。</p>
+                        </div>
+                        
+                        <button onclick="runSimulation()" class="w-full mt-6 bg-slate-800 hover:bg-slate-900 text-white font-bold py-4 rounded-xl transition shadow-lg hover:shadow-xl transform hover:-translate-y-1 flex justify-center items-center gap-2 text-lg">
+                            <i class="fa-solid fa-magnifying-glass-chart"></i>
+                            <span id="sim-btn-text">AIで年間損失額を計算する</span>
+                            <i id="sim-spinner" class="fa-solid fa-spinner fa-spin hidden"></i>
+                        </button>
+                    </div>
+
+                    <!-- Result Area (Hidden initially) -->
+                    <div id="simulator-result" class="hidden mt-10 text-center animate-fade-in bg-slate-50 rounded-2xl p-8 border border-slate-200 relative overflow-hidden">
+                        <div class="absolute top-0 left-0 w-full h-2 bg-gradient-to-r from-danger via-primary to-secondary"></div>
+                        <p class="text-slate-500 font-bold mb-2">診断結果</p>
+                        
+                        <p class="text-slate-700 mb-2">今の作業を続けると、あなたは年間で...</p>
+                        <div class="bg-white py-6 rounded-xl border border-red-100 shadow-sm mb-6">
+                            <h3 class="text-lg md:text-xl font-bold text-slate-700 mb-1">
+                                約 <span id="result-hours" class="text-danger text-4xl md:text-5xl font-black">---</span> 時間
+                            </h3>
+                            <p class="text-sm text-slate-500">（営業日240日で計算）</p>
+                            <div class="my-4 h-px bg-slate-200 w-1/2 mx-auto"></div>
+                            <h3 class="text-lg md:text-xl font-bold text-slate-700">
+                                金額換算：約 <span id="result-cost" class="text-danger text-4xl md:text-5xl font-black">---</span> 万円
+                            </h3>
+                            <p class="text-slate-600 font-bold mt-2">の「命の限度額」をドブに捨てている状態です⚠️</p>
+                        </div>
+
+                        <p class="text-sm text-slate-600 mb-6 bg-blue-50 p-4 rounded-lg text-left">
+                            <i class="fa-solid fa-circle-info text-primary mr-1"></i> AIやツールを活用すれば、<strong>この作業の約半分（50%）は自動化できる</strong>可能性が高いです。<br>
+                            失っている時間とお金を取り戻し、売上アップのアイデアを考える時間に充てるための「具体的なDX化の手順」を無料で診断します。
+                        </p>
+                        
+                        <a href="#register" class="inline-flex bg-primary hover:bg-blue-700 text-white px-8 py-4 rounded-full font-bold transition shadow-lg hover:shadow-xl transform hover:-translate-y-1 items-center gap-2 text-lg">
+                            <i class="fa-solid fa-stethoscope"></i> 自社に合った無料DX診断へ進む
+                        </a>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Target Audience Section -->
+    <section class="py-20 bg-white px-4">
+        <div class="max-w-5xl mx-auto text-center">
+            <h2 class="text-3xl font-bold mb-12 text-slate-800">こんな経営者・事業主の方へ</h2>
+            <div class="grid sm:grid-cols-3 gap-6">
+                <div class="p-8 bg-slate-50 rounded-2xl border border-slate-100 hover:shadow-md transition">
+                    <div class="text-5xl mb-4">🍽️</div>
+                    <h3 class="font-bold text-lg mb-2 text-slate-800">飲食店・店舗オーナー</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed">予約管理、シフト作成、SNS更新など、現場以外の裏方作業に追われ、新メニュー開発の時間が取れない方。</p>
+                </div>
+                <div class="p-8 bg-slate-50 rounded-2xl border border-slate-100 hover:shadow-md transition">
+                    <div class="text-5xl mb-4">💼</div>
+                    <h3 class="font-bold text-lg mb-2 text-slate-800">一人社長・コンサル業</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed">顧客対応から経理まで全て一人で抱え込み、売上は頭打ち。外注する余裕はないが、自分の分身が欲しい方。</p>
+                </div>
+                <div class="p-8 bg-slate-50 rounded-2xl border border-slate-100 hover:shadow-md transition">
+                    <div class="text-5xl mb-4">🎨</div>
+                    <h3 class="font-bold text-lg mb-2 text-slate-800">フリーランス・クリエイター</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed">本業の制作・クリエイティブに集中したいのに、営業メールや見積・請求処理に時間を奪われている方。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section id="register" class="py-24 bg-dark text-white px-4 relative overflow-hidden">
+        <div class="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/stardust.png')] opacity-20"></div>
+        <div class="max-w-3xl mx-auto text-center relative z-10">
+            <span class="inline-block bg-primary/20 text-blue-300 font-bold px-4 py-1 rounded-full text-sm mb-6 border border-primary/30">
+                🚀 限定50社・クローズドベータテスト参加者募集
+            </span>
+            <h2 class="text-3xl md:text-5xl font-black mb-6 leading-tight">作業を手放し、<br>経営者の仕事を取り戻す。</h2>
+            <p class="text-slate-300 text-lg mb-10 leading-relaxed">
+                まずはLINEで無料のお友達登録をお願いします。<br class="hidden md:block">
+                登録特典として<strong class="text-secondary text-xl">「明日から使える！小規模事業者のためのAI業務効率化プロンプト集（PDF）」</strong>を即時プレゼントいたします。
+            </p>
+
+            <div class="bg-white/10 p-8 md:p-10 rounded-3xl backdrop-blur-md border border-white/10 max-w-md mx-auto shadow-2xl">
+                <!-- Mock Registration Form -->
+                <button onclick="alert('※これはデモ画面です。本番環境ではLINE認証画面に遷移します。')" class="w-full bg-[#06C755] hover:bg-[#05b34c] text-white py-4 rounded-xl font-bold text-lg transition-all flex items-center justify-center gap-2 mb-6 shadow-lg transform hover:scale-105">
+                    <i class="fa-brands fa-line text-2xl"></i> LINEで無料登録・特典を受け取る
+                </button>
+                <div class="flex items-center gap-4 my-6">
+                    <div class="h-px bg-slate-600 flex-1"></div>
+                    <span class="text-slate-400 text-sm font-medium">またはメールアドレスで登録</span>
+                    <div class="h-px bg-slate-600 flex-1"></div>
+                </div>
+                <form onsubmit="event.preventDefault(); alert('※デモ画面です。登録を受け付けました。');" class="flex flex-col gap-3">
+                    <input type="email" placeholder="メールアドレスを入力" required class="w-full px-4 py-3 rounded-xl bg-slate-800/50 border border-slate-600 text-white placeholder-slate-400 focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary">
+                    <button type="submit" class="w-full bg-primary hover:bg-blue-600 text-white py-3 font-bold rounded-xl transition shadow-md">メールで特典を受け取る</button>
+                </form>
+                <p class="text-xs text-slate-400 mt-6 text-left leading-relaxed">
+                    ※登録によりスパムメールが送られることはありません。<br>
+                    ※無料診断や情報配信が不要になった場合は、いつでもワンタップで解除可能です。
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-slate-900 text-slate-500 py-10 text-center border-t border-slate-800">
+        <div class="max-w-6xl mx-auto px-4 flex flex-col md:flex-row justify-between items-center gap-6">
+            <div class="font-bold text-slate-300 text-lg flex items-center gap-2">
+                <i class="fa-solid fa-hourglass-half"></i> 時間みっけ・手間みっけ
+            </div>
+            <div class="text-sm flex flex-wrap justify-center gap-6">
+                <a href="#" class="hover:text-white transition">運営会社</a>
+                <a href="#" class="hover:text-white transition">プライバシーポリシー</a>
+                <a href="#" class="hover:text-white transition">特定商取引法に基づく表記</a>
+                <a href="#" class="hover:text-white transition">お問い合わせ</a>
+            </div>
+            <p class="text-xs">&copy; 2026 Jikan-Mikke Project. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Interactive JS -->
+    <script>
+        // スライダーの表示更新
+        function updateDisplay(inputId, displayId, suffix, isCurrency = false) {
+            const val = document.getElementById(inputId).value;
+            const displayEl = document.getElementById(displayId);
+            
+            if (isCurrency) {
+                // カンマ区切りにする
+                displayEl.innerText = Number(val).toLocaleString() + suffix;
+            } else {
+                displayEl.innerText = val + suffix;
+            }
+            
+            // シミュレーター結果が表示されていたら隠す（再計算を促す）
+            document.getElementById('simulator-result').classList.add('hidden');
+            document.getElementById('sim-btn-text').innerText = "AIで年間損失額を計算する";
+        }
+
+        // シミュレーション実行
+        function runSimulation() {
+            const btnText = document.getElementById('sim-btn-text');
+            const spinner = document.getElementById('sim-spinner');
+            const resultArea = document.getElementById('simulator-result');
+            
+            // 入力値の取得
+            const mailHours = parseFloat(document.getElementById('sim-mail').value);
+            const docHours = parseFloat(document.getElementById('sim-doc').value);
+            const hourlyWage = parseFloat(document.getElementById('sim-wage').value);
+            
+            // UI Loading state
+            btnText.innerText = "データ解析中...";
+            spinner.classList.remove('hidden');
+            resultArea.classList.add('hidden');
+            resultArea.classList.remove('fade-in-up');
+
+            // Simulate API/Calculation delay
+            setTimeout(() => {
+                // 計算ロジック
+                const workingDaysPerYear = 240; // 営業日を年間240日と仮定
+                const totalDailyHours = mailHours + docHours;
+                
+                // 年間の無駄時間（全時間が無駄なわけではないが、インパクトを出すために総時間を算出）
+                const totalYearlyHours = totalDailyHours * workingDaysPerYear;
+                
+                // 金額換算（万円単位）
+                const totalYearlyCost = (totalYearlyHours * hourlyWage) / 10000;
+
+                // 画面に反映（アニメーションのためのカウントアップ風処理は省略し即時表示）
+                document.getElementById('result-hours').innerText = totalYearlyHours.toLocaleString();
+                document.getElementById('result-cost').innerText = Math.round(totalYearlyCost).toLocaleString();
+
+                // UI Reset
+                btnText.innerText = "条件を変えて再計算する";
+                spinner.classList.add('hidden');
+                
+                // Show result with animation
+                resultArea.classList.remove('hidden');
+                // reflowを強制してアニメーションを再実行
+                void resultArea.offsetWidth;
+                resultArea.classList.add('fade-in-up');
+                
+                // Scroll down slightly to show result
+                setTimeout(() => {
+                     resultArea.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                }, 100);
+               
+            }, 1200); // 1.2秒ローディング
+        }
+    </script>
+</body>
+</html>
